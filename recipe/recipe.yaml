@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: chematic
-  version: "1.3.15"
+  version: "1.3.16"
 
 package:
   name: ${{ name }}
@@ -10,7 +10,7 @@ package:
 
 source:
   - url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-    sha256: 91cdd3e466d2d8239cfc0faa8e6ddbb21f55da9e8a9bc2e21cd6286397969956
+    sha256: 3e519d012fb7c85c99e403ce10da64858d75a15a13ad055f4a4776a90dfed28e
   # The sdist carries no license files.
   - url: https://raw.githubusercontent.com/kent-tokyo/chematic/v${{ version }}/LICENSE-MIT
     sha256: 0c69bdd2032289dba65e0e7ce81656a83b3d588d7309ebc29ae09e8d60642a12
@@ -22,11 +22,11 @@ source:
     sha256: da8cf0f78e621ed0c4210557730626d385d80de0588626cb3c482f3dd33bd0e1
     file_name: NOTICE
   - url: https://raw.githubusercontent.com/kent-tokyo/chematic/v${{ version }}/THIRD_PARTY_NOTICES.md
-    sha256: 4963910a1e4280c031577928b015f06e4e008d92d635a4c02a1887baff1c05ef
+    sha256: f5e5b92f69f49b36c10e39af98c2a960bbec9edd642cffea331b6da5c59c4f04
     file_name: THIRD_PARTY_NOTICES.md
 
 build:
-  number: 1
+  number: 0
   script:
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
